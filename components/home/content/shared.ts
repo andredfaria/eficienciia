@@ -4,7 +4,7 @@
 export const site = {
   name: 'Eficienci IA',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://eficienciia.com.br',
-  tagline: 'Automação com IA para empresas que querem crescer sem inchar a operação',
+  tagline: 'Consultoria de IA e tecnologia: da estratégia à implementação.',
   // [NUMERO] — DDI + DDD + número, só dígitos
   whatsappNumber: '5535991404064',
   whatsappMessage: 'Olá! Vim pelo site da Eficienci IA e quero entender o diagnóstico.',
@@ -27,20 +27,21 @@ export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeU
 /** As versões da landing page. Aparecem no menu "Soluções" e no rodapé. */
 export const landingPages = [
   { slug: 'geral', href: '/', label: 'Visão geral', description: 'Onde a IA gera mais retorno no seu negócio' },
+  { slug: 'sdr', href: '/sdr', label: 'SDR com IA no WhatsApp', description: 'Agente comercial, qualificação e reuniões' },
   { slug: 'whatsapp', href: '/automacao-whatsapp', label: 'Automação de WhatsApp', description: 'Atendimento e vendas 24/7 no WhatsApp' },
   { slug: 'crm', href: '/automacao-crm', label: 'CRM e gestão de leads', description: 'Funil organizado e CRM que se preenche sozinho' },
   { slug: 'processos', href: '/automacao-processos', label: 'Processos internos', description: 'Fim do trabalho manual repetitivo na operação' },
 ];
 
 export const nav = {
-  solutionsLabel: 'Soluções',
+  solutionsLabel: 'Explorar',
   links: [
-    { href: '#metodo', label: 'Como funciona' },
-    { href: '#resultados', label: 'Resultados' },
-    { href: '#oferta', label: 'Investimento' },
-    { href: '#faq', label: 'Dúvidas' },
+    { href: '#servicos', label: 'Serviços' },
+    { href: '#produtos', label: 'Produtos' },
+    { href: '#metodo', label: 'Como trabalhamos' },
+    { href: '#contato', label: 'Contato' },
   ],
-  cta: { href: '#contato', label: 'Diagnóstico por R$ 160' },
+  cta: { href: '#contato', label: 'Vamos conversar' },
 };
 
 export const proof = {

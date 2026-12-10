@@ -235,14 +235,14 @@ export const geral: LandingContent = {
   },
 
   finalCta: {
-    title: 'Descubra onde a IA gera mais retorno no seu negócio.',
-    support: 'Em uma conversa de mapeamento, mostramos o que dá para automatizar e quanto isso vale para a sua empresa.',
+    title: 'Seu próximo ganho de eficiência pode começar com uma conversa.',
+    support: 'Conte um pouco sobre os desafios da sua empresa. Vamos identificar oportunidades para melhorar seus processos com inteligência artificial e tecnologia.',
     checks: [
-      'Diagnóstico por R$ 160, abatido na implementação',
-      'Devolução garantida se não acharmos 5 horas por mês para automatizar',
-      'Plano com valor e prazo fechados, sem compromisso de seguir',
+      'Análise alinhada à realidade da sua operação',
+      'Oportunidades organizadas por prioridade',
+      'Apoio da estratégia à implementação',
     ],
-    whatsappLead: 'Prefere conversar agora?',
+    whatsappLead: 'Prefere falar diretamente?',
     whatsappLink: 'Chame no WhatsApp',
     form: {
       ...form,
