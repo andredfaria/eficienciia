@@ -51,7 +51,23 @@ A copy de cada versão fica no arquivo dela em **`components/home/content/`**, s
 - **Card de solução com link** (`solutions.cards[].href` e `linkLabel`): mostra um link para outra versão, como na página geral.
 - **Palavra embaralhada do método:** `method.titleBefore`, `titleScramble` e `titleAfter`.
 
-## Estrutura da home
+## Home 3D (`/`)
+
+A home usa `components/home/sales-home.tsx` (não a `LandingPage`), com Three.js via React Three Fiber.
+
+| Seção | Componente | Cena |
+|---|---|---|
+| Hero: ecossistema (núcleo de IA + 7 módulos) | `experience/hero-experience.tsx` | `components/3d/hero/` |
+| Serviços: três frentes | `experience/services-experience.tsx` | SVG animado (`service-visuals.tsx`) |
+| Demonstração de automação (ilustrativa) | `experience/automation-demo.tsx` | HTML/SVG |
+| Ciclo 4E | `experience/cycle-4e.tsx` | `components/3d/cycle/cycle-scene.tsx` |
+
+- **Textos:** `components/home/content/experience.ts` (módulos do ecossistema, frentes, etapas do 4E e da demonstração). Todo texto é HTML real; o canvas só ilustra.
+- **Desempenho:** as cenas carregam sob demanda (`next/dynamic`, `ssr: false`), entram no DOM perto da tela e saem quando ficam longe (`hooks/use-viewport-presence.ts`), e só renderizam quadros enquanto visíveis. A qualidade (resolução, partículas, vidro, rótulos) é escolhida por aparelho em `lib/three/quality.ts`. O estado da cena fica em refs, sem re-render do React no loop.
+- **Celular/tablet (< 1024 px):** a cena do hero vira um bloco abaixo do texto e o Ciclo 4E vira um seletor de etapas (no desktop ele acompanha a rolagem).
+- **Acessibilidade:** a doca de módulos e as listas de etapas são botões HTML navegáveis por teclado; com `prefers-reduced-motion` as cenas ficam paradas (renderizam só quando algo muda) e o 4E não prende a rolagem; sem WebGL entram versões em SVG.
+
+## Estrutura das landing pages
 
 `components/home/`: um componente por seção (`nav`, `hero` + `hero-demo`, `proof-bar`, `leaks`, `method`, `before-after`, `solutions`, `offer`, `testimonials`, `fit`, `faq`, `final-cta`, `footer`, `whatsapp-fab`), além de:
 

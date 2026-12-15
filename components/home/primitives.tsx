@@ -25,6 +25,15 @@ export const useIsDesktop = () => useMediaQuery('(min-width: 768px)');
 export const useFinePointer = () => useMediaQuery('(hover: hover) and (pointer: fine)');
 export const useReduced = () => useReducedMotion() ?? false;
 
+/** Igual a useReduced, mas só vale depois da hidratação: evita HTML diferente entre servidor e cliente
+ *  quando a estrutura (não só o estilo) depende da preferência. */
+export function useReducedClient() {
+  const reduced = useReduced();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted && reduced;
+}
+
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn('mx-auto w-full max-w-[1228px] px-6', className)}>{children}</div>;
 }
