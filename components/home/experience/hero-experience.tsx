@@ -12,6 +12,7 @@ import { createSignals, type HeroSignals } from '@/components/3d/hero/signals';
 import { ecosystem, waLink, type ModuleId } from '../content/experience';
 import { CtaLink, EASE, useReducedClient } from '../primitives';
 import { track } from '../track';
+import { SceneBoundary } from '@/components/3d/shared/scene-boundary';
 import { EcosystemFallback } from './ecosystem-fallback';
 import { ModuleIcon } from './module-icons';
 
@@ -33,13 +34,18 @@ export function HeroExperience() {
   const [ready, setReady] = useState(false);
   const [hovered, setHovered] = useState<ModuleId | null>(null);
   const [active, setActive] = useState<ModuleId | null>(null);
-  const { visible } = useViewportPresence(section, { mountMargin: '0px', unmountMargin: '4000px' });
+  const { visible } = useViewportPresence(section, { mountMargin: '0px' });
+  const [idle, setIdle] = useState(false);
 
   // ambiente decidido só no cliente (qualidade, WebGL, celular)
   useEffect(() => {
     const compact = window.innerWidth < 1024; // abaixo de lg a cena é um bloco próprio, sem deslocamento
     signals.current.compact = compact;
     setEnv({ quality: detectQuality(), webgl: hasWebGL(), compact });
+    // o 3D entra depois da primeira pintura, quando a thread principal está livre
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(() => setIdle(true), { timeout: 1500 });
+    else window.setTimeout(() => setIdle(true), 400);
   }, []);
 
   useEffect(() => {
@@ -125,17 +131,19 @@ export function HeroExperience() {
             ready || (env && !use3d) ? 'opacity-0' : 'opacity-100 motion-safe:animate-pulse'
           )}
         />
-        {env && use3d && (
+        {env && use3d && idle && (
           <div className={cn('absolute inset-0 transition-opacity duration-[1400ms] ease-expo', ready ? 'opacity-100' : 'opacity-0')}>
-            <HeroScene
-              quality={env.quality}
-              signals={signals}
-              labels={labels}
-              running={visible}
-              onHover={hover}
-              onSelect={select}
-              onReady={onReady}
-            />
+            <SceneBoundary fallback={<EcosystemFallback highlighted={shown} onHover={hover} onSelect={select} />}>
+              <HeroScene
+                quality={env.quality}
+                signals={signals}
+                labels={labels}
+                running={visible}
+                onHover={hover}
+                onSelect={select}
+                onReady={onReady}
+              />
+            </SceneBoundary>
             {env.quality.labels && (
               <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
                 {ecosystem.map((m) => (
@@ -147,8 +155,8 @@ export function HeroExperience() {
                   >
                     <span
                       className={cn(
-                        'block whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] backdrop-blur-sm transition-colors duration-300',
-                        shown === m.id ? 'border-brand/70 bg-brand/15 text-white' : 'border-white/10 bg-[#060b16]/60 text-[#a5c4d4]'
+                        'block whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] transition-colors duration-300',
+                        shown === m.id ? 'border-brand/70 bg-brand/15 text-white' : 'border-white/10 bg-[#060b16]/85 text-[#a5c4d4]'
                       )}
                     >
                       {m.label}
@@ -168,7 +176,7 @@ export function HeroExperience() {
       {/* texto comercial: HTML real */}
       <motion.div style={{ y: copyY }} className="order-1 mx-auto w-full max-w-[1228px] px-6 pt-28 lg:pointer-events-none lg:flex lg:flex-1 lg:items-center lg:pb-6 lg:pt-28">
         <div className="max-w-[620px] lg:pointer-events-auto">
-          <p className="ef-rise mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-brand-soft backdrop-blur">
+          <p className="ef-rise mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#0b1426]/85 px-3.5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-brand-soft">
             <span className="ef-pulse relative h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden />
             Consultoria de IA e tecnologia para empresas
           </p>
@@ -189,7 +197,7 @@ export function HeroExperience() {
             <CtaLink href={waLink()} location="hero" size="lg" arrow magnetic>
               Vamos conversar
             </CtaLink>
-            <CtaLink href="#servicos" location="hero" size="lg" variant="ghostDark" className="backdrop-blur">
+            <CtaLink href="#servicos" location="hero" size="lg" variant="ghostDark" className="bg-[#060b16]/70">
               Conheça nossas soluções
             </CtaLink>
           </div>
@@ -227,7 +235,7 @@ export function HeroExperience() {
                           ? 'border-brand bg-brand text-ink'
                           : shown === m.id
                             ? 'border-brand/60 bg-brand/10 text-white'
-                            : 'border-white/10 bg-white/[0.03] text-[#c6d4e1] backdrop-blur hover:border-white/25'
+                            : 'border-white/10 bg-[#0b1426]/85 text-[#c6d4e1] hover:border-white/25'
                       )}
                     >
                       <ModuleIcon id={m.id} className="h-4 w-4" />
@@ -270,7 +278,7 @@ function ModulePanel({
             initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14, clipPath: 'inset(0% 0% 100% 0% round 18px)' }}
             animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 18px)' }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="rounded-[18px] border border-white/10 bg-[#0b1426]/80 p-5 shadow-[0_20px_60px_-20px_rgba(34,211,238,0.25)] backdrop-blur-xl"
+            className="rounded-[18px] border border-white/10 bg-[#0b1426]/95 p-5 shadow-[0_20px_60px_-20px_rgba(34,211,238,0.25)]"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">

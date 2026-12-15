@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { detectQuality, hasWebGL, type QualityProfile } from '@/lib/three/quality';
 import { useViewportPresence } from '@/hooks/use-viewport-presence';
 import type { CycleSignals } from '@/components/3d/cycle/cycle-scene';
+import { SceneBoundary } from '@/components/3d/shared/scene-boundary';
 import { cycle } from '../content/experience';
 import { EASE, useMediaQuery, useReducedClient } from '../primitives';
 
@@ -28,7 +29,18 @@ export function Cycle4E() {
   const [env, setEnv] = useState<{ quality: QualityProfile; webgl: boolean } | null>(null);
   const [ready, setReady] = useState(false);
   const [step, setStep] = useState(0);
-  const { mounted, visible } = useViewportPresence(stage);
+  const { mounted: near, visible } = useViewportPresence(stage, { mountMargin: '1500px' });
+  // a cena é criada quando o navegador fica ocioso depois de abrir a página, e não no meio da rolagem
+  const [warm, setWarm] = useState(false);
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    const t = window.setTimeout(() => {
+      if (w.requestIdleCallback) w.requestIdleCallback(() => setWarm(true), { timeout: 4000 });
+      else setWarm(true);
+    }, 2500);
+    return () => window.clearTimeout(t);
+  }, []);
+  const mounted = near || warm;
 
   useEffect(() => {
     signals.current.compact = window.innerWidth < 768;
@@ -85,7 +97,7 @@ export function Cycle4E() {
       ref={section}
       id="metodo"
       aria-labelledby="metodo-title"
-      className={cn('relative border-y border-ink-line bg-[#070d19]', scrollDriven ? 'h-[420vh]' : 'py-20 md:py-28')}
+      className={cn('relative border-y border-ink-line bg-[#070d19]', scrollDriven ? 'h-[320vh]' : 'py-20 md:py-28')}
     >
       <div className={cn(scrollDriven && 'sticky top-0 flex h-screen items-center overflow-hidden')}>
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_32%_55%,rgba(37,99,235,0.16),transparent_70%)]" />
@@ -155,20 +167,16 @@ export function Cycle4E() {
             />
             {env?.webgl && mounted && (
               <div className={cn('absolute inset-0 transition-opacity duration-1000', ready ? 'opacity-100' : 'opacity-0')}>
-                <CycleScene
-                  quality={env.quality}
-                  signals={signals}
-                  labels={labels}
-                  running={visible}
-                  onReady={onReady}
-                />
+                <SceneBoundary fallback={<CycleFallback step={step} />}>
+                  <CycleScene quality={env.quality} signals={signals} labels={labels} running={visible} onReady={onReady} />
+                </SceneBoundary>
                 <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
                   {cycle.steps.map((s, i) => (
                     <div key={s.id} ref={(el) => (labels.current[i] = el)} className="absolute left-0 top-0" style={{ opacity: 0 }}>
                       <span
                         className={cn(
-                          'block whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] backdrop-blur-sm transition-colors duration-300',
-                          i === step ? 'border-brand/70 bg-brand/15 text-white' : 'border-white/10 bg-[#070d19]/70 text-[#8aa4bb]'
+                          'block whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-300',
+                          i === step ? 'border-brand/70 bg-brand/15 text-white' : 'border-white/10 bg-[#070d19]/90 text-[#8aa4bb]'
                         )}
                       >
                         0{i + 1} · {s.title}
@@ -188,7 +196,7 @@ export function Cycle4E() {
                   initial={{ opacity: 0, y: reduced ? 0 : 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="rounded-full border border-white/10 bg-[#070d19]/70 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9fb3c8] backdrop-blur"
+                  className="rounded-full border border-white/10 bg-[#070d19]/90 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9fb3c8]"
                 >
                   {step === 3 ? 'Evoluir → de volta ao Escutar' : `${current.title} → ${cycle.steps[step + 1].title}`}
                 </motion.p>

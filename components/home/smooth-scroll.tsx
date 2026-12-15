@@ -6,12 +6,16 @@ import 'lenis/dist/lenis.css';
 
 const NAV_OFFSET = -72;
 
-/** Lenis só no desktop com mouse e sem prefers-reduced-motion. Também cuida dos links âncora (#...). */
-export function SmoothScroll() {
+/**
+ * Lenis só no desktop com mouse e sem prefers-reduced-motion. Também cuida dos links âncora (#...).
+ * `smooth={false}` mantém a rolagem nativa: em páginas com WebGL ela roda fora da thread principal
+ * e não trava quando um quadro 3D demora.
+ */
+export function SmoothScroll({ smooth = true }: { smooth?: boolean }) {
   useEffect(() => {
     const desktop = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lenis = desktop && !reduced ? new Lenis({ duration: 1.1 }) : null;
+    const lenis = smooth && desktop && !reduced ? new Lenis({ duration: 1.1 }) : null;
 
     let raf = 0;
     if (lenis) {
@@ -43,7 +47,7 @@ export function SmoothScroll() {
       cancelAnimationFrame(raf);
       lenis?.destroy();
     };
-  }, []);
+  }, [smooth]);
 
   return null;
 }

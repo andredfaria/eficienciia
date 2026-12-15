@@ -64,7 +64,7 @@ export function SalesHome() {
       <noscript>
         <style>{`.ef [style*="opacity:0"],.ef [style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
       </noscript>
-      <SmoothScroll />
+      <SmoothScroll smooth={false} />
       <ContentProvider content={geral}>
         <LeadProvider>
           <SiteHeader />

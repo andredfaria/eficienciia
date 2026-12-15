@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree, type RootState } from '@react-three/fiber';
 import type { ModuleId } from '@/components/home/content/experience';
 import { palette, type QualityProfile } from '@/lib/three/quality';
-import { Dust, StudioEnvironment } from '../shared/helpers';
+import { AdaptiveDpr, Dust, StudioEnvironment, useCompiledScene } from '../shared/helpers';
 import { AICore } from './ai-core';
 import { buildLayout } from './layout';
 import { Network } from './network';
@@ -80,7 +80,8 @@ function Floor() {
 
 export default function HeroScene({ quality, signals, labels, running, onHover, onSelect, onReady }: HeroSceneProps) {
   const layout = useMemo(() => buildLayout(signals.current.compact ? 2.7 : 3.1), [signals]);
-  const frameloop = !running ? 'never' : signals.current.reduced ? 'demand' : 'always';
+  const { compiled, onCreated } = useCompiledScene(onReady);
+  const frameloop = !running || !compiled ? 'never' : signals.current.reduced ? 'demand' : 'always';
 
   return (
     <Canvas
@@ -88,19 +89,18 @@ export default function HeroScene({ quality, signals, labels, running, onHover, 
       frameloop={frameloop}
       gl={{ antialias: quality.antialias, alpha: true, powerPreference: 'high-performance', stencil: false }}
       camera={{ fov: 36, near: 0.1, far: 60, position: [0, 1.2, 12.6] }}
-      onCreated={(state) => {
-        state.gl.setClearColor(0x000000, 0);
-        onReady(state);
-      }}
+      onCreated={onCreated}
       onPointerMissed={() => onSelect(null)}
       aria-hidden
     >
       <fog attach="fog" args={[palette.ink, 9, 26]} />
-      <StudioEnvironment intensity={0.4} />
+      {/* aparelhos fracos: sem mapa de ambiente (economiza shaders e renderizações na abertura) */}
+      {quality.tier === 'low' ? <hemisphereLight args={['#93c5fd', '#0b1220', 0.9]} /> : <StudioEnvironment intensity={0.4} />}
       <ambientLight intensity={0.15} />
       <directionalLight position={[-6, 5, 4]} intensity={0.9} color="#93c5fd" />
       <directionalLight position={[6, -2, -6]} intensity={1.4} color={palette.electric} />
 
+      <AdaptiveDpr />
       <Rig signals={signals} />
       <AICore quality={quality} signals={signals} />
       <Network layout={layout} quality={quality} signals={signals} labels={labels} onHover={onHover} onSelect={onSelect} />

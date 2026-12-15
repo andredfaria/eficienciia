@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame, useThree, type RootState } from '@react-three/fiber';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /* ---------------- textura de brilho (gerada uma vez, sem arquivo) ---------------- */
@@ -62,7 +62,8 @@ export function Glow({
 
 export function StudioEnvironment({ intensity = 0.35 }: { intensity?: number }) {
   const { gl, scene } = useThree();
-  useEffect(() => {
+  // layout effect: o ambiente já existe quando a cena é compilada (senão os materiais recompilam no 1º quadro)
+  useLayoutEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
     const room = new RoomEnvironment();
     const target = pmrem.fromScene(room, 0.04);
@@ -82,6 +83,51 @@ export function StudioEnvironment({ intensity = 0.35 }: { intensity?: number }) 
     };
   }, [gl, scene, intensity]);
   return null;
+}
+
+/* ---------------- desempenho ---------------- */
+
+/**
+ * Reduz a resolução do canvas se o aparelho não sustenta ~40 fps. Só desce (nunca sobe de volta),
+ * para não ficar oscilando.
+ */
+export function AdaptiveDpr({ min = 0.7 }: { min?: number }) {
+  const setDpr = useThree((s) => s.setDpr);
+  const acc = useRef({ t: 0, n: 0 });
+  useFrame((state, dt) => {
+    if (dt > 0.25) return; // aba voltando do segundo plano, etc.
+    const a = acc.current;
+    a.t += dt;
+    a.n += 1;
+    if (a.n < 40) return;
+    const avg = a.t / a.n;
+    a.t = 0;
+    a.n = 0;
+    const current = state.viewport.dpr;
+    if (avg > 1 / 40 && current > min) setDpr(Math.max(min, current - 0.25));
+  });
+  return null;
+}
+
+/**
+ * Compila os shaders de forma assíncrona (KHR_parallel_shader_compile) antes do primeiro quadro.
+ * Enquanto isso o canvas fica parado: nada de travar a página com a compilação.
+ */
+export function useCompiledScene(onReady: (state: RootState) => void) {
+  const [compiled, setCompiled] = useState(false);
+  const onCreated = (state: RootState) => {
+    state.gl.setClearColor(0x000000, 0);
+    // em produção, não conferir cada shader de forma síncrona: isso travava a página até o fim da compilação
+    state.gl.debug.checkShaderErrors = process.env.NODE_ENV !== 'production';
+    const done = () => {
+      setCompiled(true);
+      onReady(state);
+    };
+    const gl = state.gl as THREE.WebGLRenderer & { compileAsync?: THREE.WebGLRenderer['compileAsync'] };
+    if (gl.compileAsync) gl.compileAsync(state.scene, state.camera).then(done, done);
+    else done();
+  };
+  return { compiled, onCreated };
 }
 
 /* ---------------- poeira de fundo (profundidade) ---------------- */

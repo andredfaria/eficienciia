@@ -1,7 +1,16 @@
 'use client';
 
+import { createContext, useContext } from 'react';
 import { motion } from 'framer-motion';
 import { EASE, useReducedClient } from '../primitives';
+
+/** false quando o palco está fora da tela: as animações em loop param. */
+export const VisualPlaying = createContext(true);
+const useStill = () => {
+  const reduced = useReducedClient();
+  const playing = useContext(VisualPlaying);
+  return reduced || !playing;
+};
 
 // Composições visuais das três frentes. SVG animado: leve, nítido em qualquer tela e sem outro contexto WebGL.
 // São ilustrações (aria-hidden): a informação está no texto ao lado.
@@ -10,7 +19,7 @@ const C = { cyan: '#22d3ee', soft: '#a5f3fc', blue: '#3b82f6', line: '#22304a', 
 
 /** Consultoria: mapa de processos sendo analisado; duas etapas viram oportunidades priorizadas. */
 export function ConsultingVisual() {
-  const reduced = useReducedClient();
+  const reduced = useStill();
   const nodes = [
     { x: 40, y: 60, w: 92, label: 'Entrada' },
     { x: 172, y: 60, w: 92, label: 'Triagem' },
@@ -121,7 +130,7 @@ export function ConsultingVisual() {
 
 /** Implementação: sistemas ao redor de um orquestrador, com dados fluindo pelas integrações. */
 export function ImplementationVisual() {
-  const reduced = useReducedClient();
+  const reduced = useStill();
   const hub = { x: 220, y: 128 };
   const systems = [
     { x: 70, y: 52, label: 'WhatsApp' },
@@ -186,7 +195,7 @@ export function ImplementationVisual() {
 
 /** Soluções: produtos próprios como camadas de uma plataforma, com o SDR em primeiro plano. */
 export function ProductsVisual() {
-  const reduced = useReducedClient();
+  const reduced = useStill();
   const layers = [
     { label: 'Rotina', y: 34, o: 0.45 },
     { label: 'TAG Link Pro', y: 70, o: 0.7 },

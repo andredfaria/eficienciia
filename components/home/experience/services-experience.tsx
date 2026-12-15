@@ -1,13 +1,13 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { fronts, waLink, type FrontId } from '../content/experience';
 import { EASE, Stagger, StaggerItem, useReducedClient } from '../primitives';
 import { track } from '../track';
-import { ConsultingVisual, ImplementationVisual, ProductsVisual } from './service-visuals';
+import { ConsultingVisual, ImplementationVisual, ProductsVisual, VisualPlaying } from './service-visuals';
 
 const visuals: Record<FrontId, () => JSX.Element> = {
   consultoria: ConsultingVisual,
@@ -18,6 +18,8 @@ const visuals: Record<FrontId, () => JSX.Element> = {
 export function ServicesExperience() {
   const [current, setCurrent] = useState<FrontId>('consultoria');
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const stage = useRef<HTMLDivElement>(null);
+  const playing = useInView(stage, { amount: 0.15 });
   const reduced = useReducedClient();
   const index = fronts.findIndex((f) => f.id === current);
   const Visual = visuals[current];
@@ -90,16 +92,18 @@ export function ServicesExperience() {
 
           {/* palco: visual + conteúdo da frente selecionada */}
           <div className="relative overflow-hidden rounded-3xl border border-ink-line bg-gradient-to-b from-[#0d1729] to-[#0a1221]">
-            <div aria-hidden className="relative h-[220px] border-b border-ink-line bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.07),transparent_70%)] sm:h-[260px]">
+            <div ref={stage} aria-hidden className="relative h-[220px] border-b border-ink-line bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.07),transparent_70%)] sm:h-[260px]">
               <div aria-hidden className="ef-dots absolute inset-0" />
               <motion.div
-                  key={current}
+                  key={`${current}-${playing}`}
                   className="absolute inset-0 p-4 sm:p-6"
                   initial={{ opacity: 0, filter: reduced ? 'none' : 'blur(6px)' }}
                   animate={{ opacity: 1, filter: 'blur(0px)' }}
                   transition={{ duration: 0.35, ease: EASE }}
                 >
-                  <Visual />
+                  <VisualPlaying.Provider value={playing}>
+                    <Visual />
+                  </VisualPlaying.Provider>
                 </motion.div>
             </div>
 

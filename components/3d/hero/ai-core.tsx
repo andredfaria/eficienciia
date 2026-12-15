@@ -122,7 +122,7 @@ export function AICore({ quality, signals }: { quality: QualityProfile; signals:
               opacity={0.95}
             />
           ) : (
-            <meshStandardMaterial color="#7dd3fc" metalness={0.2} roughness={0.15} transparent opacity={0.14} depthWrite={false} flatShading />
+            <meshStandardMaterial color="#9fe7ff" metalness={0.3} roughness={0.06} transparent opacity={0.16} depthWrite={false} flatShading />
           )}
         </mesh>
         <lineSegments geometry={edges}>

@@ -12,9 +12,10 @@ export type QualityProfile = {
 };
 
 const PROFILES: Record<Quality, QualityProfile> = {
-  high: { tier: 'high', dpr: [1, 1.75], particles: 6, dust: 900, glass: true, labels: true, antialias: true },
-  medium: { tier: 'medium', dpr: [1, 1.4], particles: 4, dust: 450, glass: false, labels: true, antialias: true },
-  low: { tier: 'low', dpr: [1, 1.25], particles: 2, dust: 180, glass: false, labels: false, antialias: false },
+  // glass (transmissão) fica desligado em todos: dobrava o custo de cada quadro por pouco ganho visual
+  high: { tier: 'high', dpr: [1, 1.5], particles: 5, dust: 500, glass: false, labels: true, antialias: true },
+  medium: { tier: 'medium', dpr: [1, 1.25], particles: 3, dust: 260, glass: false, labels: true, antialias: true },
+  low: { tier: 'low', dpr: [0.85, 1], particles: 2, dust: 120, glass: false, labels: false, antialias: false },
 };
 
 export function detectQuality(): QualityProfile {
@@ -32,18 +33,14 @@ export function detectQuality(): QualityProfile {
 
 let webgl: boolean | null = null;
 
-/** WebGL disponível? Testado uma vez e descartado em seguida. */
+/**
+ * WebGL disponível? Checagem barata (só a API). Criar um contexto de teste custava ~1 s em aparelhos
+ * fracos; se a criação real falhar, o SceneBoundary mostra a versão em SVG.
+ */
 export function hasWebGL(): boolean {
   if (webgl !== null) return webgl;
   if (typeof window === 'undefined') return false;
-  try {
-    const canvas = document.createElement('canvas');
-    const gl = (canvas.getContext('webgl2') || canvas.getContext('webgl')) as WebGLRenderingContext | null;
-    webgl = !!gl;
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-  } catch {
-    webgl = false;
-  }
+  webgl = 'WebGL2RenderingContext' in window || 'WebGLRenderingContext' in window;
   return webgl;
 }
 

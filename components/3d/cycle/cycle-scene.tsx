@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, type RootState } from '@react-three/fiber';
 import { palette, type QualityProfile } from '@/lib/three/quality';
-import { Dust, Glow, StudioEnvironment, projectLabel } from '../shared/helpers';
+import { AdaptiveDpr, Dust, Glow, StudioEnvironment, projectLabel, useCompiledScene } from '../shared/helpers';
 
 /**
  * Ciclo 4E em 3D. `signals.current.c` vai de 0 a 4: a parte inteira é a etapa,
@@ -409,23 +409,24 @@ export default function CycleScene({
   onReady: (state: RootState) => void;
 }) {
   const compact = signals.current.compact;
+  const { compiled, onCreated } = useCompiledScene(onReady);
   return (
     <Canvas
       dpr={quality.dpr}
-      frameloop={!running ? 'never' : signals.current.reduced ? 'demand' : 'always'}
+      frameloop={!running || !compiled ? 'never' : signals.current.reduced ? 'demand' : 'always'}
       gl={{ antialias: quality.antialias, alpha: true, powerPreference: 'high-performance', stencil: false }}
       camera={{ fov: 36, near: 0.1, far: 50, position: compact ? [0, 4.1, 8] : [0, 3.6, 8.2] }}
       onCreated={(state) => {
         state.camera.lookAt(0, compact ? -0.1 : 0.1, 0);
-        state.gl.setClearColor(0x000000, 0);
-        onReady(state);
+        onCreated(state);
       }}
       aria-hidden
     >
       <fog attach="fog" args={[palette.ink, 8, 20]} />
-      <StudioEnvironment intensity={0.35} />
+      {quality.tier === 'low' ? <hemisphereLight args={['#93c5fd', '#0b1220', 0.9]} /> : <StudioEnvironment intensity={0.35} />}
       <ambientLight intensity={0.2} />
       <directionalLight position={[-4, 6, 3]} intensity={0.8} color="#93c5fd" />
+      <AdaptiveDpr />
       <Cycle quality={quality} signals={signals} labels={labels} />
     </Canvas>
   );
