@@ -1,5 +1,5 @@
 // Versão: CRM e gestão de leads (/automacao-crm)
-import { form, offer, proof, testimonials } from './shared';
+import { form, offer, proof, testimonials, whatsappHref } from './shared';
 import type { LandingContent } from './types';
 
 export const crm: LandingContent = {
@@ -22,7 +22,7 @@ export const crm: LandingContent = {
     subtitle:
       'Cada contato entra no CRM sozinho, com origem, interesse e próximo passo. O follow-up acontece no tempo certo e você enxerga o funil inteiro em um painel, sem ninguém digitar nada.',
     primary: { href: '#contato', label: 'Quero meu diagnóstico' },
-    secondary: { href: '/calculadora', label: 'Calcular quanto estou perdendo' },
+    secondary: { href: whatsappHref, label: 'Chame no WhatsApp' },
     micro: ['R$ 160, abatido 100% na implementação', 'Resultado em até 7 dias', 'Garantia de devolução'],
     demo: {
       header: 'Atendimento · Sua empresa',

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -17,25 +17,37 @@ const visuals: Record<FrontId, () => JSX.Element> = {
 
 export function ServicesExperience() {
   const [current, setCurrent] = useState<FrontId>('consultoria');
+  const [autoPaused, setAutoPaused] = useState(false);
+  const section = useRef<HTMLElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const stage = useRef<HTMLDivElement>(null);
+  const inSection = useInView(section, { amount: 0.2 });
   const playing = useInView(stage, { amount: 0.15 });
   const reduced = useReducedClient();
   const index = fronts.findIndex((f) => f.id === current);
   const Visual = visuals[current];
+
+  useEffect(() => {
+    if (!inSection || reduced || autoPaused) return;
+    const timer = window.setInterval(() => {
+      setCurrent((active) => fronts[(fronts.findIndex((f) => f.id === active) + 1) % fronts.length].id);
+    }, 9000);
+    return () => window.clearInterval(timer);
+  }, [autoPaused, inSection, reduced]);
 
   // setas do teclado entre as abas (padrão WAI-ARIA)
   const onKey = (e: KeyboardEvent) => {
     const delta = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
     if (!delta) return;
     e.preventDefault();
+    setAutoPaused(true);
     const next = (index + delta + fronts.length) % fronts.length;
     setCurrent(fronts[next].id);
     tabs.current[next]?.focus();
   };
 
   return (
-    <section id="servicos" aria-labelledby="servicos-title" className="relative overflow-hidden py-24 md:py-32">
+    <section ref={section} id="servicos" aria-labelledby="servicos-title" className="relative overflow-hidden py-20 md:py-24">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_50%_40%_at_80%_30%,rgba(37,99,235,0.12),transparent_70%)]" />
       <div className="mx-auto max-w-[1228px] px-6">
         <Stagger className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -46,13 +58,13 @@ export function ServicesExperience() {
             </h2>
           </StaggerItem>
           <StaggerItem as="p" className="max-w-md text-[17px] leading-relaxed text-subtle-dark">
-            Escolha uma frente para ver o que fazemos, exemplos concretos e como começar.
+            As três frentes se alternam para mostrar as possibilidades. Selecione uma para explorar no seu ritmo.
           </StaggerItem>
         </Stagger>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:gap-8">
+        <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:gap-8">
           {/* seletor */}
-          <div role="tablist" aria-label="Frentes de atuação" aria-orientation="vertical" className="flex flex-col gap-3" onKeyDown={onKey}>
+          <div role="tablist" aria-label="Frentes de atuação" aria-orientation="vertical" className="flex flex-col gap-3" onKeyDown={onKey} onPointerEnter={() => setAutoPaused(true)} onFocusCapture={() => setAutoPaused(true)}>
             {fronts.map((f, i) => {
               const on = f.id === current;
               return (
@@ -64,7 +76,10 @@ export function ServicesExperience() {
                   aria-selected={on}
                   aria-controls={`panel-${f.id}`}
                   tabIndex={on ? 0 : -1}
-                  onClick={() => setCurrent(f.id)}
+                  onClick={() => {
+                    setAutoPaused(true);
+                    setCurrent(f.id);
+                  }}
                   className={cn(
                     'group relative overflow-hidden rounded-2xl border p-5 text-left transition-colors duration-300 md:p-6',
                     on ? 'border-brand/50 bg-[#0f1b31]' : 'border-ink-line bg-ink-2/60 hover:border-white/20 hover:bg-ink-2'

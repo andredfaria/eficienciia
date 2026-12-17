@@ -1,5 +1,5 @@
 // Versão: processos internos (/automacao-processos)
-import { form, offer, proof, testimonials } from './shared';
+import { form, offer, proof, testimonials, whatsappHref } from './shared';
 import type { LandingContent } from './types';
 
 export const processos: LandingContent = {
@@ -22,7 +22,7 @@ export const processos: LandingContent = {
     subtitle:
       'Agentes de IA que lançam dados, conferem documentos, geram relatórios e conectam seus sistemas. Seu time para de copiar e colar e volta para o que gera resultado.',
     primary: { href: '#contato', label: 'Quero meu diagnóstico' },
-    secondary: { href: '/calculadora', label: 'Calcular quanto posso economizar' },
+    secondary: { href: whatsappHref, label: 'Chame no WhatsApp' },
     micro: ['R$ 160, abatido 100% na implementação', 'Resultado em até 7 dias', 'Garantia de devolução'],
     demo: {
       header: 'Assistente interno · Financeiro',

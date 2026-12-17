@@ -35,9 +35,9 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track('whatsapp_click', { location: 'footer' })}
-              className="ef-footer__cta group inline-flex min-h-12 items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-5 text-[14px] font-semibold text-white transition-colors duration-300 hover:border-cyan-300/50 hover:bg-cyan-300/10"
+              className="ef-footer__cta group inline-flex min-h-12 items-center gap-3 rounded-full border border-brand/30 bg-brand/[0.04] px-5 text-[14px] font-semibold text-brand-soft transition-colors duration-300 hover:border-brand/60 hover:bg-brand/10"
             >
-              Vamos conversar
+              Chame no WhatsApp
               <ArrowUpRight className="h-4 w-4 text-cyan-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </a>
           </div>

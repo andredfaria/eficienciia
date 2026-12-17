@@ -1,5 +1,5 @@
 // Versão: automação de WhatsApp (/automacao-whatsapp)
-import { form, offer, proof, testimonials } from './shared';
+import { form, offer, proof, testimonials, whatsappHref } from './shared';
 import type { LandingContent } from './types';
 
 export const whatsapp: LandingContent = {
@@ -22,7 +22,7 @@ export const whatsapp: LandingContent = {
     subtitle:
       'Agentes de IA que respondem cada lead na hora, fazem o follow-up que ninguém lembra de fazer e registram tudo no CRM. Sua empresa vende mais sem contratar mais vendedor.',
     primary: { href: '#contato', label: 'Quero meu diagnóstico' },
-    secondary: { href: '/calculadora', label: 'Calcular quanto estou perdendo' },
+    secondary: { href: whatsappHref, label: 'Chame no WhatsApp' },
     micro: ['R$ 160, abatido 100% na implementação', 'Resultado em até 7 dias', 'Garantia de devolução'],
     demo: {
       header: 'Atendimento · Sua empresa',

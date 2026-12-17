@@ -41,7 +41,7 @@ export const nav = {
     { href: '#metodo', label: 'Como trabalhamos' },
     { href: '#contato', label: 'Contato' },
   ],
-  cta: { href: '#contato', label: 'Vamos conversar' },
+  cta: { href: '#contato', label: 'Quero meu diagnóstico' },
 };
 
 export const proof = {
@@ -70,7 +70,7 @@ export const offer = {
       'Relatório com os pontos de perda e o retorno estimado',
       'Plano de implementação com valor fechado',
     ],
-    cta: 'Agendar diagnóstico',
+    cta: 'Quero meu diagnóstico',
   },
   steps: [
     {
@@ -104,7 +104,7 @@ export const offer = {
   },
   calculator: {
     text: 'Quer uma estimativa antes? Responda 8 perguntas em 2 minutos.',
-    cta: 'Abrir calculadora',
+    cta: 'Calcular quanto estou perdendo',
   },
 };
 
@@ -147,9 +147,9 @@ export const form = {
   source: 'Por onde chega a maioria dos seus leads?',
   sourceOptions: ['Anúncios (Meta ou Google)', 'Instagram e redes sociais', 'Indicação', 'Site e Google orgânico', 'Outro'],
   selectPlaceholder: 'Selecione',
-  lgpd: 'Concordo com a Política de Privacidade e com o tratamento dos meus dados conforme a LGPD.',
+  lgpd: 'Ao enviar, você concorda com a Política de Privacidade e com o tratamento dos seus dados conforme a LGPD.',
   submit: 'Quero meu diagnóstico',
-  micro: 'Retornamos pelo WhatsApp para agendar o melhor horário.',
+  micro: 'Respondemos em até 2 horas úteis pelo WhatsApp.',
   errors: {
     name: 'Informe seu nome.',
     phone: 'Informe um WhatsApp válido com DDD.',
@@ -158,7 +158,7 @@ export const form = {
     submit: 'Não conseguimos enviar agora. Tente de novo ou chame no WhatsApp.',
   },
   success: 'Recebemos! Vamos te chamar no WhatsApp em breve.',
-  successCta: 'Abrir WhatsApp agora',
+  successCta: 'Chame no WhatsApp',
 };
 
 export const footer = {
@@ -171,4 +171,4 @@ export const footer = {
   ],
 };
 
-export const fab = { tooltip: 'Fale com o time', label: 'Falar com o time da Eficienci IA no WhatsApp' };
+export const fab = { tooltip: 'Chame no WhatsApp', label: 'Chame no WhatsApp' };

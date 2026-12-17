@@ -99,7 +99,7 @@ export const fronts: {
       'Relatório estratégico e plano de ação',
       'Assessoria contínua para gestores e equipes',
     ],
-    cta: { label: 'Planejar próximos passos', message: 'Olá! Quero conversar sobre consultoria estratégica em IA.' },
+    cta: { label: 'Chame no WhatsApp', message: 'Olá! Quero conversar sobre consultoria estratégica em IA.' },
   },
   {
     id: 'implementacao',
@@ -113,7 +113,7 @@ export const fronts: {
       'Integração com CRM, ERP, APIs e bancos de dados',
       'Dashboards e sistemas web sob medida',
     ],
-    cta: { label: 'Descrever um desafio', message: 'Olá! Quero conversar sobre implementação de automações e integrações.' },
+    cta: { label: 'Chame no WhatsApp', message: 'Olá! Quero conversar sobre implementação de automações e integrações.' },
   },
   {
     id: 'solucoes',
@@ -123,11 +123,9 @@ export const fronts: {
     text: 'Produtos próprios da EficienciIA para problemas recorrentes das empresas, que podem ser adaptados às regras do seu negócio.',
     examples: [
       'SDR: agente comercial no WhatsApp',
-      'TAG Link Pro',
-      'Rotina',
       'Plataformas e ferramentas sob medida',
     ],
-    cta: { label: 'Conhecer os produtos', message: 'Olá! Quero conhecer os produtos da EficienciIA.' },
+    cta: { label: 'Chame no WhatsApp', message: 'Olá! Quero conhecer os produtos da EficienciIA.' },
   },
 ];
 
@@ -139,35 +137,35 @@ export const cycle = {
   eyebrow: 'Metodologia · Ciclo 4E',
   title: 'Um ciclo, não uma linha de chegada.',
   support:
-    'Comprar ferramenta é fácil. O difícil é saber o que automatizar, em que ordem, e como o time vai usar. Por isso começamos pelo negócio e só depois colocamos a IA para trabalhar.',
+    'Mapeamos o gargalo, priorizamos o que traz retorno e colocamos a solução para funcionar sem parar a operação.',
   steps: [
     {
       id: 'escutar',
       title: 'Escutar',
       kicker: 'Entrada',
-      text: 'Mergulhamos no seu negócio: processos, gargalos e necessidades. Só avançamos quando entendemos onde a IA vai gerar impacto real.',
-      out: 'Mapa da operação e dos problemas',
+      text: 'Entendemos onde a equipe perde tempo e o que trava o resultado.',
+      out: 'Gargalos priorizados'
     },
     {
       id: 'explorar',
       title: 'Explorar',
       kicker: 'Diagnóstico',
-      text: 'Analisamos processos, testamos hipóteses e desenhamos o plano certo para o seu contexto, priorizado por retorno.',
-      out: 'Oportunidades priorizadas e plano de ação',
+      text: 'Definimos o primeiro passo com escopo, prazo e retorno esperado.',
+      out: 'Plano de ação definido'
     },
     {
       id: 'executar',
       title: 'Executar',
       kicker: 'Construção',
-      text: 'Construímos e integramos as soluções aos seus sistemas, em entregas curtas e sem parar a operação.',
-      out: 'Automações, agentes e integrações em uso',
+      text: 'Implementamos e conectamos a solução aos sistemas que você já usa.',
+      out: 'Solução em funcionamento'
     },
     {
       id: 'evoluir',
       title: 'Evoluir',
       kicker: 'Melhoria contínua',
-      text: 'Acompanhamos o uso, medimos, ajustamos o que não performa e ampliamos o que funciona. E o ciclo recomeça, mais informado.',
-      out: 'Novas oportunidades: de volta ao Escutar',
+      text: 'Medimos o uso, ajustamos o que não funciona e ampliamos o que dá resultado.',
+      out: 'Melhoria contínua'
     },
   ],
 };

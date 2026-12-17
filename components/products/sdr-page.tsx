@@ -47,7 +47,7 @@ export function SdrPage() {
               <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl">Seu primeiro atendimento comercial, pronto para conversar.</h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">O SDR conversa com seus leads no WhatsApp, entende o que procuram, aplica seus critérios de qualificação e pode marcar reuniões. Quando é preciso, passa o atendimento para sua equipe.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 font-bold text-ink transition hover:bg-cyan-200">Quero conhecer o SDR <ArrowRight size={18} /></a>
+                <a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 font-bold text-ink transition hover:bg-cyan-200">Chame no WhatsApp <ArrowRight size={18} /></a>
                 <a href="#como-funciona" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-ink-line px-6 font-semibold transition hover:border-brand/70">Ver como funciona <ArrowDown size={17} /></a>
               </div>
               <p className="mt-5 text-sm text-slate-400">Atendimento automatizado com regras claras e sua equipe no controle.</p>
@@ -89,7 +89,7 @@ export function SdrPage() {
           </div>
         </section>
 
-        <section className="border-y border-ink-line bg-[#0e1728] py-20 md:py-24"><div className="mx-auto max-w-4xl px-6 text-center"><p className="text-sm font-bold uppercase tracking-[.18em] text-brand">Conheça o SDR</p><h2 className="mt-3 text-3xl font-bold md:text-5xl">Veja como ele pode se encaixar no seu processo comercial.</h2><p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">Converse com a EficienciIA sobre seus canais, regras de atendimento e agenda. A equipe ajuda a avaliar a solução para a sua operação.</p><a href={whatsapp} target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-7 font-bold text-ink transition hover:bg-cyan-200">Falar sobre o SDR <ArrowRight size={18} /></a></div></section>
+        <section className="border-y border-ink-line bg-[#0e1728] py-20 md:py-24"><div className="mx-auto max-w-4xl px-6 text-center"><p className="text-sm font-bold uppercase tracking-[.18em] text-brand">Conheça o SDR</p><h2 className="mt-3 text-3xl font-bold md:text-5xl">Veja como ele pode se encaixar no seu processo comercial.</h2><p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">Converse com a EficienciIA sobre seus canais, regras de atendimento e agenda. A equipe ajuda a avaliar a solução para a sua operação.</p><a href={whatsapp} target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-7 font-bold text-ink transition hover:bg-cyan-200">Chame no WhatsApp <ArrowRight size={18} /></a></div></section>
       </main>
       <SiteFooter />
     </div>

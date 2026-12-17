@@ -69,7 +69,7 @@ export function ResultView({ result, onCtaClick }: ResultViewProps) {
         </Button>
         <Button
           variant="outline"
-          className="h-11 w-full"
+          className="h-11 w-full border-primary/40 text-primary hover:bg-primary/10"
           onClick={() => onCtaClick('secondary')}
         >
           {copy.ctaSecondary}

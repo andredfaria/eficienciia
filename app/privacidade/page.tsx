@@ -31,7 +31,7 @@ const sections = [
   },
   {
     title: '5. Com quem compartilhamos',
-    body: 'Compartilhamos dados apenas com fornecedores necessários para operar o serviço, como ferramentas de automação, CRM, hospedagem e medição (por exemplo, Google Analytics e Meta). Esses fornecedores tratam os dados conforme nossas instruções.',
+    body: 'Compartilhamos dados apenas com fornecedores necessários para operar o serviço, como ferramentas de automação, CRM, hospedagem e medição (por exemplo, Google Analytics, Microsoft Clarity e Meta). O Microsoft Clarity pode coletar dados de navegação e interação para análise de uso e melhoria do site. Esses fornecedores tratam os dados conforme nossas instruções.',
   },
   {
     title: '6. Por quanto tempo guardamos',

@@ -101,7 +101,7 @@ export function Offer() {
                 <Calculator className="mt-0.5 h-6 w-6 shrink-0 text-brand-ink" strokeWidth={1.85} aria-hidden />
                 {offer.calculator.text}
               </p>
-              <CtaLink href={site.calculatorHref} location="offer_calculator" variant="dark" arrow className="self-start">
+              <CtaLink href={site.calculatorHref} location="offer_calculator" arrow className="self-start">
                 {offer.calculator.cta}
               </CtaLink>
             </div>

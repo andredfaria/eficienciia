@@ -139,7 +139,7 @@ export function ContactSection() {
             </div>
 
             <Button type="submit" className="w-full h-11 md:h-9" disabled={isLoading}>
-              {isLoading ? "Enviando..." : "Enviar"}
+              {isLoading ? "Enviando..." : "Quero meu diagnóstico"}
             </Button>
           </form>
         </motion.div>

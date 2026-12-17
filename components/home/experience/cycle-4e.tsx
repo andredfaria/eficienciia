@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { RotateCw } from 'lucide-react';
 import type { RootState } from '@react-three/fiber';
 import { cn } from '@/lib/utils';
@@ -11,17 +11,12 @@ import { useViewportPresence } from '@/hooks/use-viewport-presence';
 import type { CycleSignals } from '@/components/3d/cycle/cycle-scene';
 import { SceneBoundary } from '@/components/3d/shared/scene-boundary';
 import { cycle } from '../content/experience';
-import { EASE, useMediaQuery, useReducedClient } from '../primitives';
+import { EASE, useReducedClient } from '../primitives';
 
 const CycleScene = dynamic(() => import('@/components/3d/cycle/cycle-scene'), { ssr: false });
 
 export function Cycle4E() {
   const reduced = useReducedClient();
-  const wide = useMediaQuery('(min-width: 1024px)');
-  // no desktop a narrativa acompanha a rolagem; no celular/tablet (ou com movimento reduzido) é um seletor
-  const scrollDriven = wide && !reduced;
-
-  const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const signals = useRef<CycleSignals>({ c: 0.5, reduced: false, compact: false });
   const labels = useRef<(HTMLElement | null)[]>([]);
@@ -51,39 +46,12 @@ export function Cycle4E() {
     invalidate.current();
   }, [reduced]);
 
-  const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
-  const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-
-  useMotionValueEvent(scrollYProgress, 'change', (p) => {
-    if (!scrollDriven) return;
-    // c de 0 a 4; no fim da última etapa o anel volta para "Escutar" (ver ringRotation)
-    signals.current.c = p * 4;
-    const s = Math.min(3, Math.floor(p * 4));
-    setStep((prev) => (prev === s ? prev : s));
-    invalidate.current();
-  });
-
-  // modo seletor: o anel gira até a etapa escolhida
-  const choose = useCallback(
-    (i: number) => {
-      if (scrollDriven && section.current) {
-        const el = section.current;
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        const span = el.offsetHeight - window.innerHeight;
-        window.scrollTo({ top: top + span * ((i + 0.45) / 4), behavior: 'smooth' });
-        return;
-      }
-      setStep(i);
-      signals.current.c = i + 0.5;
-      invalidate.current();
-    },
-    [scrollDriven]
-  );
+  const choose = useCallback((i: number) => setStep(i), []);
 
   useEffect(() => {
-    if (!scrollDriven) signals.current.c = step + 0.5;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scrollDriven]);
+    signals.current.c = step + 0.5;
+    invalidate.current();
+  }, [step]);
 
   const onReady = useCallback((state: RootState) => {
     invalidate.current = () => state.invalidate();
@@ -94,12 +62,11 @@ export function Cycle4E() {
 
   return (
     <section
-      ref={section}
       id="metodo"
       aria-labelledby="metodo-title"
-      className={cn('relative border-y border-ink-line bg-[#070d19]', scrollDriven ? 'h-[320vh]' : 'py-20 md:py-28')}
+      className="relative border-y border-ink-line bg-[#070d19] py-14 md:py-16"
     >
-      <div className={cn(scrollDriven && 'sticky top-0 flex h-screen items-center overflow-hidden')}>
+      <div className="relative">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_32%_55%,rgba(37,99,235,0.16),transparent_70%)]" />
         <div className="relative mx-auto grid w-full max-w-[1228px] gap-8 px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-x-10 lg:gap-y-8">
           {/* cabeçalho: no celular vem antes da cena; no desktop fica à direita, acima das etapas */}
@@ -155,12 +122,7 @@ export function Cycle4E() {
           </div>
 
           {/* cena */}
-          <div ref={stage} className="order-2 relative h-[340px] sm:h-[420px] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-[min(78vh,640px)]">
-            {scrollDriven && (
-              <div aria-hidden className="absolute left-0 top-1/2 hidden h-48 w-px -translate-y-1/2 bg-ink-line lg:block">
-                <motion.div className="w-px origin-top bg-brand shadow-[0_0_10px_rgba(34,211,238,0.9)]" style={{ scaleY: bar, height: '100%' }} />
-              </div>
-            )}
+          <div ref={stage} className="order-2 relative h-[300px] sm:h-[360px] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-[420px]">
             <div
               aria-hidden
               className={cn('pointer-events-none absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/15 blur-2xl transition-opacity duration-700', ready ? 'opacity-0' : 'opacity-100')}

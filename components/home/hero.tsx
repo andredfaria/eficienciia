@@ -61,7 +61,7 @@ export function Hero() {
             <CtaLink href={hero.primary.href} location="hero" size="lg" arrow magnetic>
               {hero.primary.label}
             </CtaLink>
-            <CtaLink href={hero.secondary.href} location="hero" size="lg" variant="ghostDark">
+            <CtaLink href={hero.secondary.href} location="hero_whatsapp" size="lg" variant="ghostDark" className="text-brand-soft">
               {hero.secondary.label}
             </CtaLink>
           </div>

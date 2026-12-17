@@ -1,15 +1,17 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Calculator, X } from 'lucide-react';
 import type { RootState } from '@react-three/fiber';
 import { cn } from '@/lib/utils';
 import { detectQuality, hasWebGL, type QualityProfile } from '@/lib/three/quality';
 import { useViewportPresence } from '@/hooks/use-viewport-presence';
 import { createSignals, type HeroSignals } from '@/components/3d/hero/signals';
 import { ecosystem, waLink, type ModuleId } from '../content/experience';
+import { offer as offerContent, site } from '../content/shared';
 import { CtaLink, EASE, useReducedClient } from '../primitives';
 import { track } from '../track';
 import { SceneBoundary } from '@/components/3d/shared/scene-boundary';
@@ -18,7 +20,7 @@ import { ModuleIcon } from './module-icons';
 
 const HeroScene = dynamic(() => import('@/components/3d/hero/hero-scene'), { ssr: false });
 
-const TITLE = 'Mais eficiência para sua empresa, da estratégia à implementação.';
+const TITLE = 'Sua equipe no que importa. A operação cuidando do resto.';
 
 type Env = { quality: QualityProfile; webgl: boolean; compact: boolean };
 
@@ -99,7 +101,7 @@ export function HeroExperience() {
   }, []);
 
   const shown = active ?? hovered;
-  const mod = ecosystem.find((m) => m.id === shown) ?? null;
+  const mod = ecosystem.find((m) => m.id === shown) ?? ecosystem[0];
   const words = TITLE.split(' ');
   const use3d = env?.webgl === true;
 
@@ -183,7 +185,7 @@ export function HeroExperience() {
           <h1 id="hero-title" className="ef-h1 text-white [font-size:clamp(36px,4.1vw,58px)]">
             {words.map((w, i) => (
               <Fragment key={i}>
-                <span className={cn('ef-word', (w === 'estratégia' || w === 'implementação.') && 'bg-gradient-to-r from-[#67e8f9] to-[#60a5fa] bg-clip-text text-transparent')} style={{ '--i': i } as CSSProperties}>
+                <span className={cn('ef-word', (w === 'importa.' || w === 'resto.') && 'bg-gradient-to-r from-[#67e8f9] to-[#60a5fa] bg-clip-text text-transparent')} style={{ '--i': i } as CSSProperties}>
                   {w}
                 </span>
                 {i < words.length - 1 ? ' ' : ''}
@@ -191,19 +193,28 @@ export function HeroExperience() {
             ))}
           </h1>
           <p className="ef-rise mt-6 max-w-[540px] text-[18px] leading-[1.6] text-subtle-dark" style={{ '--d': '480ms' } as CSSProperties}>
-            Entendemos seus processos, identificamos oportunidades e aplicamos inteligência artificial e tecnologia para tornar o trabalho da sua equipe mais eficiente.
+            Da estratégia à implementação: entendemos seus processos, identificamos oportunidades de IA e automatizamos o trabalho repetitivo para devolver tempo à equipe.
           </p>
           <div className="ef-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ '--d': '600ms' } as CSSProperties}>
-            <CtaLink href={waLink()} location="hero" size="lg" arrow magnetic>
-              Vamos conversar
+            <CtaLink href="#contato" location="hero_diagnostico" size="lg" arrow magnetic>
+              Quero meu diagnóstico
             </CtaLink>
-            <CtaLink href="#servicos" location="hero" size="lg" variant="ghostDark" className="bg-[#060b16]/70">
-              Conheça nossas soluções
+            <CtaLink href={waLink()} location="hero_whatsapp" size="lg" variant="ghostDark" className="bg-[#060b16]/70 text-brand-soft">
+              Chame no WhatsApp
             </CtaLink>
           </div>
-          <p className="ef-rise mt-5 text-[14px] text-subtle-dark" style={{ '--d': '700ms' } as CSSProperties}>
-            Menos esforço, mais eficiência.
-          </p>
+          <div className="ef-rise mt-5 space-y-1.5 text-[13px] leading-relaxed text-subtle-dark" style={{ '--d': '700ms' } as CSSProperties}>
+            <p><span className="font-bold text-white">Diagnóstico por {offerContent.diagnostic.price}</span> · 100% abatido na implementação · pronto em até 7 dias.</p>
+            <p>{offerContent.guarantee.text}</p>
+          </div>
+          <Link
+            href={site.calculatorHref}
+            className="ef-rise mt-4 inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-brand-soft underline decoration-brand/50 underline-offset-4 transition-colors hover:text-white"
+            style={{ '--d': '780ms' } as CSSProperties}
+          >
+            <Calculator className="h-4 w-4" aria-hidden="true" />
+            Calcular quanto estou perdendo
+          </Link>
         </div>
       </motion.div>
 
@@ -325,7 +336,7 @@ function ModulePanel({
               </>
             ) : (
               <p className="mt-3 text-[13.5px] leading-relaxed text-[#9fb3c8]">
-                {m.detail.split('. ')[0]}. <span className="text-brand-soft">Clique para ver detalhes.</span>
+                {m.detail.split('. ')[0]}.
               </p>
             )}
           </motion.div>
@@ -336,7 +347,7 @@ function ModulePanel({
             animate={{ opacity: 1 }}
             className="hidden pt-2 text-right font-mono text-[11px] uppercase tracking-[0.16em] text-[#5f7a93] lg:block"
           >
-            Passe o mouse ou clique em um módulo
+            Diagnóstico pronto em até 7 dias
           </motion.p>
         )}
     </div>

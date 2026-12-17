@@ -193,12 +193,12 @@ export function ImplementationVisual() {
   );
 }
 
-/** Soluções: produtos próprios como camadas de uma plataforma, com o SDR em primeiro plano. */
+/** Demonstração do SDR conectado às ferramentas da operação. */
 export function ProductsVisual() {
   const reduced = useStill();
   const layers = [
-    { label: 'Rotina', y: 34, o: 0.45 },
-    { label: 'TAG Link Pro', y: 70, o: 0.7 },
+    { label: 'FERRAMENTAS DA EMPRESA', y: 34, o: 0.45 },
+    { label: 'PROCESSO COMERCIAL', y: 70, o: 0.7 },
   ];
   return (
     <svg viewBox="0 0 440 260" className="h-full w-full" aria-hidden>

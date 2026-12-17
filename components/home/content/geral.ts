@@ -1,5 +1,5 @@
 // Versão: público geral (/)
-import { form, offer, proof, testimonials } from './shared';
+import { form, offer, proof, testimonials, whatsappHref } from './shared';
 import type { LandingContent } from './types';
 
 export const geral: LandingContent = {
@@ -22,7 +22,7 @@ export const geral: LandingContent = {
     subtitle:
       'Identificamos as melhores oportunidades de automação no seu negócio e implementamos soluções de IA com foco em eficiência, escala e retorno mensurável. Atendimento, vendas e processos internos funcionando sem depender de trabalho manual.',
     primary: { href: '#contato', label: 'Quero meu diagnóstico' },
-    secondary: { href: '/calculadora', label: 'Calcular minha economia' },
+    secondary: { href: whatsappHref, label: 'Chame no WhatsApp' },
     micro: ['R$ 160, abatido 100% na implementação', 'Resultado em até 7 dias', 'Garantia de devolução'],
     demo: {
       header: 'Assistente · Sua empresa',

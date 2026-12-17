@@ -7,14 +7,11 @@ import { QUESTIONS } from './questions';
 import { QuestionStep } from './question-step';
 import { ContactGate, type ContactData } from './contact-gate';
 import { ResultView } from './result-view';
+import { whatsappHref } from '@/components/home/content/shared';
 import { RESULT_COPY, pillarLabel } from './result-content';
 
 const WEBHOOK_URL = 'https://n8n.eficienciia.com.br/webhook/calculadora';
-const CONTACT_URL = '/#contact';
-// Link público da agenda do Google (Appointment schedules).
-const CALENDAR_URL = 'https://calendar.app.google/X6J4sz2SFLtK7LDs7';
-const WHATSAPP_URL =
-  'https://wa.me/5535991404064?text=Olá%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20EFICIENCI%20IA,%20QUERO%20AUTOMATICAR%20MEU%20NEGOCIO';
+const CONTACT_URL = '/#contato';
 
 type Stage = 'questions' | 'gate' | 'result';
 
@@ -105,16 +102,10 @@ export function Calculator() {
 
   const handleCtaClick = (kind: 'primary' | 'secondary') => {
     if (kind === 'secondary') {
-      window.open(WHATSAPP_URL, '_blank');
+      window.open(whatsappHref, '_blank', 'noopener,noreferrer');
       return;
     }
-    // CTA primário: cenários de venda (diagnóstico / primeiro passo) vão para a
-    // agenda do Google; "soluções prontas" (inicial) segue para o contato do site.
-    if (result?.recommendation.reasonKey === 'inicial') {
-      window.location.href = CONTACT_URL;
-    } else {
-      window.open(CALENDAR_URL, '_blank');
-    }
+    window.location.href = CONTACT_URL;
   };
 
   return (

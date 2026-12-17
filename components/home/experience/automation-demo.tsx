@@ -219,7 +219,7 @@ export function AutomationDemo() {
               onClick={() => track('whatsapp_click', { location: 'demo' })}
               className="group inline-flex min-h-[48px] items-center gap-2 rounded-[14px] bg-brand px-6 font-bold text-ink transition-colors hover:bg-[#67E8F9]"
             >
-              Quero um fluxo assim
+              Chame no WhatsApp
               <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1" aria-hidden />
             </a>
           </div>

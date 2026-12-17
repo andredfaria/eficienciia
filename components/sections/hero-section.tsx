@@ -6,8 +6,7 @@ import { ChevronRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
-const CALENDAR_URL = "https://calendar.app.google/X6J4sz2SFLtK7LDs7";
+import { whatsappHref } from "@/components/home/content/shared";
 
 const phrases = [
   "IA que gera resultado real",
@@ -96,24 +95,24 @@ export function HeroSection() {
               transition={{ delay: 0.5, duration: 0.5 }}
               className="flex flex-col sm:flex-row flex-wrap gap-3"
             >
-              <Link href="/calculadora" className="w-full sm:w-auto">
+              <Link href="/#contato" className="w-full sm:w-auto">
                 <Button
                   size="lg"
                   className="rounded-full text-base sm:text-lg min-h-[48px] w-full sm:w-auto group shadow-[0_0_0_1px_hsl(var(--primary)/.5),0_0_24px_hsl(var(--primary)/.4),0_0_48px_hsl(var(--primary)/.25)] hover:shadow-[0_0_0_1px_hsl(var(--primary)/.65),0_0_32px_hsl(var(--primary)/.55),0_0_64px_hsl(var(--primary)/.35)]"
                 >
-                  Calcular minha economia grátis
+                  Quero meu diagnóstico
                   <ChevronRightIcon className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
 
-              <Button
-                size="lg"
-                variant="outline"
-                className="rounded-full text-base sm:text-lg min-h-[48px] w-full sm:w-auto"
-                onClick={() => window.open(CALENDAR_URL, "_blank")}
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-primary/40 px-6 text-base font-semibold text-primary transition-colors hover:bg-primary/10 sm:w-auto sm:text-lg"
               >
-                Quero uma consultoria
-              </Button>
+                Chame no WhatsApp
+              </a>
             </motion.div>
           </motion.div>
 
