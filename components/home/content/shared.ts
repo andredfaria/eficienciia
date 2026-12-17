@@ -122,14 +122,14 @@ export const testimonials = {
     {
       name: 'Thiago Cardim',
       role: 'CEO · YouCon Projetos',
-      photo: '',
+      photo: '/testimonials/thiago-cardim.jpg',
       quote:
         'A Eficienci IA transformou nossa operação na Youcon com uma estrutura robusta de banco de dados, implementação da cultura de IA na empresa e integração entre CRM e disparos de mensagens. Mais automação, eficiência e visão estratégica para o negócio.',
     },
     {
       name: 'Rafa Markovits',
       role: 'CEO · Indominus',
-      photo: '',
+      photo: '/testimonials/rafa-markovits.jpg',
       quote:
         'Entregas de qualidade e rápidas, além de um ótimo suporte. Nossos clientes tiveram ganhos de eficiência em suas operações por conta dos agentes e automações criados pela equipe.',
     },
